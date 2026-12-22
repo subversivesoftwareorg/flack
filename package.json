@@ -32,5 +32,19 @@
     "vitest": "^4.1.9",
     "vue-tsc": "^3.3.5",
     "wxt": "^0.20.26"
+  },
+  "overrides": {
+    "firefox-profile": {
+      "adm-zip": "^0.6.1"
+    },
+    "fx-runner": {
+      "shell-quote": "^1.9.0"
+    },
+    "node-notifier": {
+      "uuid": "^11.1.1"
+    },
+    "web-ext-run": {
+      "tmp": "^0.2.6"
+    }
   }
 }

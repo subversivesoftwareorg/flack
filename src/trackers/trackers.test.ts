@@ -30,7 +30,8 @@ describe('tracker registry', () => {
     expect(ids).toContain('criteo');
     expect(ids).toContain('tiktok');
     expect(ids).toContain('linkedin');
-    expect(ids).toHaveLength(7);
+    expect(ids).toContain('twitter');
+    expect(ids).toHaveLength(8);
   });
 
   it('getTrackerById returns the correct tracker', () => {
@@ -45,7 +46,7 @@ describe('tracker registry', () => {
 
   it('getTrackerNames returns id/name pairs', () => {
     const names = getTrackerNames();
-    expect(names.length).toBe(7);
+    expect(names.length).toBe(8);
     expect(names.find((n) => n.id === 'ga4')!.name).toBe('Google Analytics 4');
   });
 
@@ -204,6 +205,42 @@ describe('fake request generation', () => {
     expect(url.searchParams.get('event')).toBeTruthy();
     expect(url.searchParams.get('sw')).toBeTruthy();
     expect(url.searchParams.get('sh')).toBeTruthy();
+  });
+
+  it('Twitter/X Pixel preserves pixel ID and stays on the declared host', () => {
+    const match = makeFakeMatch(
+      'twitter',
+      'https://analytics.twitter.com/i/adsct?txn_id=nu0w2&p_id=Twitter'
+    );
+
+    for (let i = 0; i < 10; i++) {
+      const req = match.tracker.generateFakeRequest(match, FLOOD_CONFIG);
+      expect(req.method).toBe('GET');
+
+      const url = new URL(req.url);
+      expect(url.hostname).toBe('analytics.twitter.com');
+      expect(url.pathname).toBe('/1/i/adsct');
+      expect(url.searchParams.get('txn_id')).toBe('nu0w2');
+      expect(url.searchParams.get('p_id')).toBe('Twitter');
+      expect(url.searchParams.get('tw_document_href')).toBeTruthy();
+
+      const events = JSON.parse(url.searchParams.get('events')!);
+      expect(events).toHaveLength(1);
+      expect(typeof events[0][0]).toBe('string');
+
+      const saleAmount = Number(url.searchParams.get('tw_sale_amount'));
+      if (events[0][0] === 'purchase') {
+        expect(saleAmount).toBeGreaterThan(0);
+      } else {
+        expect(saleAmount).toBe(0);
+      }
+    }
+  });
+
+  it('Twitter/X Pixel generates a plausible pixel ID when none is present', () => {
+    const match = makeFakeMatch('twitter', 'https://analytics.twitter.com/1/i/adsct');
+    const req = match.tracker.generateFakeRequest(match, FLOOD_CONFIG);
+    expect(new URL(req.url).searchParams.get('txn_id')).toMatch(/^[a-z0-9]{5}$/);
   });
 
   it('every tracker generates a valid URL without errors', () => {

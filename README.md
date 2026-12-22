@@ -7,7 +7,7 @@ A browser extension that protects your privacy by flooding tracking services wit
 When websites send your data to tracking services like Google Analytics and Facebook Pixel, Flack detects these requests and responds by sending multiple fake tracking requests with randomly generated data. Instead of blocking trackers (which they can detect), Flack **poisons** the data by diluting your real information with noise.
 
 **Key features:**
-- Detects tracking requests from Google Analytics, Facebook, Google Ads, Criteo, TikTok, LinkedIn, and more
+- Detects tracking requests from Google Analytics, Facebook, Google Ads, Criteo, TikTok, LinkedIn, Twitter/X, and more
 - Sends 5-15 fake requests per detected tracker (configurable)
 - Generates realistic fake data: user agents, devices, sessions, page views, events
 - Rate limiting prevents detection by tracking services
@@ -120,6 +120,7 @@ Access via the popup's "Settings" button or right-click the extension icon:
 | Criteo | criteo.com, criteo.net |
 | TikTok Pixel | analytics.tiktok.com |
 | LinkedIn Insight | px.ads.linkedin.com |
+| Twitter/X Pixel | analytics.twitter.com |
 
 ## Project Structure
 

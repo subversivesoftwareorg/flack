@@ -104,6 +104,28 @@ describe('TrackerDetector', () => {
       expect(match!.tracker.id).toBe('linkedin');
     });
 
+    it('detects Twitter/X pixel requests on legacy and universal tag routes', () => {
+      const detector = new TrackerDetector();
+      const legacy = detector.detect(
+        'https://analytics.twitter.com/i/adsct?txn_id=nu0w2&p_id=Twitter',
+        'GET'
+      );
+      const universal = detector.detect(
+        'https://analytics.twitter.com/1/i/adsct?txn_id=o1abc&p_id=Twitter&type=javascript',
+        'GET'
+      );
+      expect(legacy).not.toBeNull();
+      expect(legacy!.tracker.id).toBe('twitter');
+      expect(universal).not.toBeNull();
+      expect(universal!.tracker.id).toBe('twitter');
+    });
+
+    it('ignores non-beacon paths on analytics.twitter.com', () => {
+      const detector = new TrackerDetector();
+      expect(detector.detect('https://analytics.twitter.com/user/example/home', 'GET')).toBeNull();
+      expect(detector.detect('https://analytics.twitter.com/i/adsct/extra', 'GET')).toBeNull();
+    });
+
     it('returns null for non-tracking URLs', () => {
       const detector = new TrackerDetector();
       expect(detector.detect('https://www.example.com/page', 'GET')).toBeNull();
@@ -201,6 +223,16 @@ describe('TrackerDetector', () => {
       );
       expect(match!.parsedData.partnerId).toBe('7654321');
       expect(match!.parsedData.conversionId).toBe('999');
+    });
+
+    it('parses Twitter/X pixel parameters', () => {
+      const match = detector.detect(
+        'https://analytics.twitter.com/1/i/adsct?txn_id=o1abc&events=%5B%5B%22pageview%22%2C%7B%7D%5D%5D&tw_document_href=https%3A%2F%2Fshop.com%2F',
+        'GET'
+      );
+      expect(match!.parsedData.pixelId).toBe('o1abc');
+      expect(match!.parsedData.events).toBe('[["pageview",{}]]');
+      expect(match!.parsedData.pageUrl).toBe('https://shop.com/');
     });
   });
 

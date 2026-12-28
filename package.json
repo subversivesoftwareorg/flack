@@ -13,7 +13,7 @@
     "build:safari": "wxt build -b safari",
     "build:edge": "wxt build -b edge",
     "build:opera": "wxt build -b opera",
-    "build:all": "npm run build:chrome && npm run build:firefox && npm run build:edge && npm run build:opera",
+    "build:all": "npm run build:chrome && npm run build:firefox && npm run build:edge && npm run build:opera && npm run build:safari",
     "zip": "wxt zip",
     "zip:chrome": "wxt zip -b chrome",
     "zip:firefox": "wxt zip -b firefox",

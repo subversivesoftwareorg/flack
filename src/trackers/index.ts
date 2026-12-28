@@ -5,6 +5,7 @@ import { googleAds } from './google-ads';
 import { criteo } from './criteo';
 import { tiktokPixel } from './tiktok';
 import { linkedinInsight } from './linkedin';
+import { twitterPixel } from './twitter';
 
 export const trackers: TrackerDefinition[] = [
   googleAnalytics4,
@@ -14,6 +15,7 @@ export const trackers: TrackerDefinition[] = [
   criteo,
   tiktokPixel,
   linkedinInsight,
+  twitterPixel,
 ];
 
 export const trackerMap: Map<string, TrackerDefinition> = new Map(
@@ -39,3 +41,4 @@ export { googleAds } from './google-ads';
 export { criteo } from './criteo';
 export { tiktokPixel } from './tiktok';
 export { linkedinInsight } from './linkedin';
+export { twitterPixel } from './twitter';

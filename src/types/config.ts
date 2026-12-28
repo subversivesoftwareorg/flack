@@ -25,5 +25,5 @@ export const DEFAULT_CONFIG: FlackConfig = {
     maxRequestsPerMinute: 30,
     globalMaxPerMinute: 100,
   },
-  enabledTrackers: ['ga4', 'universal_analytics', 'fb_pixel', 'google_ads', 'criteo', 'tiktok', 'linkedin'],
+  enabledTrackers: ['ga4', 'universal_analytics', 'fb_pixel', 'google_ads', 'criteo', 'tiktok', 'linkedin', 'twitter'],
 };

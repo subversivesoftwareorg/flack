@@ -86,6 +86,25 @@ describe('RequestFlooder', () => {
     expect(result.requestsSent).toBeLessThanOrEqual(2);
   });
 
+  it('applies the same per-tracker limit to Twitter/X and only targets its declared host', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response());
+    vi.stubGlobal('fetch', fetchMock);
+
+    const flooder = new RequestFlooder({
+      maxRequestsPerMinute: 2,
+      globalMaxPerMinute: 100,
+    });
+
+    const config: FloodConfig = { minFakeRequests: 5, maxFakeRequests: 5, minDelayMs: 0, maxDelayMs: 0 };
+    const result = await flooder.flood(makeMatch('twitter'), config);
+
+    expect(result.requestsSent).toBeLessThanOrEqual(2);
+    expect(fetchMock.mock.calls.length).toBe(result.requestsSent);
+    for (const [url] of fetchMock.mock.calls) {
+      expect(new URL(url).hostname).toBe('analytics.twitter.com');
+    }
+  });
+
   it('calls fetch with no-cors mode and omitted credentials', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response());
     vi.stubGlobal('fetch', fetchMock);
